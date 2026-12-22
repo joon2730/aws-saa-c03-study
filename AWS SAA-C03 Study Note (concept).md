@@ -1,6 +1,6 @@
 # AWS SAA-C03 Study Note (concept)
 
-1. ## AWS Fundamentals
+## 1. AWS Fundamentals
 
 - Before the era of cloud computing
   - Companies purchased and maintained their own servers (on-premises).
@@ -9,10 +9,10 @@
     - Prone to over-provisioning, which leads to unnecessary cost.
 - With cloud computing
   - No upfront cost: companies can optimize costs with various pricing options, including On-Demand, Spot and Savings Plans.
-  - No capacity guessing: scale in and out with demand, costs alianged with usage (fixed → variable costs).
+  - No capacity guessing: scale in and out with demand, costs aligned with usage (fixed → variable costs).
   - Supports many features that help build security, reliability (HA/DR) and scalability.
 - AWS Global Infrastructure
-  - AWS has data centers around the world to provide high performance and resilience to global users.&#32;
+  - AWS has data centers around the world to provide high performance and resilience to global users.
   - It has around 40 Regions and 127 AZs in total.
   - Region: a physical location in the world that contains at least three Availability Zones.
   - Availability Zone (AZ): one or more data centers with independent power, networking and connectivity. A failure in one AZ is isolated, so it doesn’t affect the other AZs in the Region.
@@ -46,7 +46,7 @@
     - Fully managed (Lambda, DynamoDB, S3): no servers to manage; AWS handles the infrastructure, scaling and availability; you manage only your code, data and permissions.
   - Access: Management Console, CLI, SDKs, all through the same AWS APIs.
 
-2. ## Compute Services
+## 2. Compute Services
 
 ![EC2](img/02-ec2.png)
 
@@ -147,7 +147,7 @@
 | ECS / EKS on Fargate | No | None | Containers, no servers |
 | Elastic Beanstalk | No (AWS sets it up) | None | Quick deploy of a web app |
 
-3. ## Networking
+## 3. Networking
 
 ![VPC](img/08-vpc.png)
 
@@ -236,7 +236,7 @@
   - Multivalue answer: up to 8 healthy records, simple spreading.
   - IP-based: by the user’s IP range.
 
-4. ## Edge
+## 4. Edge
 
 ![CloudFront](img/16-cloudfront.png)
 
@@ -274,7 +274,7 @@
 - For large files uploaded from far away. Turn it on per bucket and use the accelerate endpoint.
 - Combine with multipart upload (splits a big file into parts sent in parallel).
 
-5. ## Storage
+## 5. Storage
 
 ![S3](img/19-s3.png)
 
@@ -299,7 +299,7 @@
   | --- | --- | --- | --- |
   | Standard | Frequent | Milliseconds | None |
   | Intelligent-Tiering | Unknown or changing (moves tiers automatically, no retrieval fee) | Milliseconds | None |
-  | Standard-IA | Infrequent | Milliseconds, retrieval fee | 30 dayst |
+  | Standard-IA | Infrequent | Milliseconds, retrieval fee | 30 days |
   | One Zone-IA | Infrequent, one AZ only (for re-creatable data) | Milliseconds, retrieval fee | 30 days |
   | Glacier Instant Retrieval | About once a quarter | Milliseconds | 90 days |
   | Glacier Flexible Retrieval | Archive | 1–5 min / 3–5 h / 5–12 h | 90 days |
@@ -351,7 +351,7 @@
 - Backup plan: schedule + retention. Backup vault stores them; Vault Lock makes them undeletable (WORM).
 - Cross-Region and cross-account copies for disaster recovery.
 
-6. ## Database
+## 6. Database
 
 ![RDS](img/25-rds.png)
 
@@ -420,14 +420,14 @@
 - Exam: “MongoDB workload, fully managed” → DocumentDB.
 - Other purpose-built databases: Neptune (graph), Keyspaces (Cassandra), Timestream (time series).
 
-7. ## Security
+## 7. Security
 
 ![IAM](img/31-iam.png)
 
 - A central service that controls who can do what in your AWS account, for both your team members and your own applications or services. Global and free.
 - IAM User
   - A person or app with long-term credentials: a password for the console, access keys for the CLI/SDK.
-- Root user:&#32;
+- Root user:
   - full access to everything. Protect it with MFA and don’t use it day to day.
 - IAM Group
   - A set of users that share the same permissions (e.g. Developers, Admins). Groups can’t contain other groups.
@@ -436,7 +436,7 @@
 - Identity federation
   - Lets users from an external identity provider (Active Directory, Google, SAML or OIDC) sign in and assume an IAM role, without creating IAM users. IAM Identity Center offers this as single sign-on across many accounts.
 - Policy: a JSON document with Effect, Action, Resource and Condition.
-  - Rules of thumb (deny-allow-deny):&#32;
+  - Rules of thumb (deny-allow-deny):
     - An explicit Deny beats any Allow. If nothing allows an action, it’s denied by default.
     - Same account: an Allow in either an identity-based or a resource-based policy is enough. Cross-account: both must allow.
   - Identity-based: attached to a user, group or role.
@@ -513,7 +513,7 @@
 - CloudWatch is different: metrics, logs and alarms about performance, not who did what.
 - Exam: “who changed the security group” → CloudTrail. “Track configuration changes / compliance” → Config.
 
-8. ## Migrating to AWS
+## 8. Migrating to AWS
 
 ![Snow Family](img/41-snow-family.png)
 
@@ -547,7 +547,7 @@
 - 7 Rs of migration: Retire, Retain, Rehost, Relocate, Repurchase, Replatform, Refactor.
 - Migration Hub tracks migrations; Application Discovery Service collects data about on-premises servers for planning.
 
-9. ## Application Integration
+## 9. Application Integration
 
 ![Amazon SQS](img/46-amazon-sqs.png)
 
@@ -592,7 +592,7 @@
 - A managed message broker for Apache ActiveMQ and RabbitMQ, using standard protocols (AMQP, MQTT, STOMP, OpenWire).
 - Exam: “migrate an existing on-premises message broker without changing code” → Amazon MQ. New cloud-native apps → SQS and SNS.
 
-10. ## Analytics
+## 10. Analytics
 
 ![Amazon Kinesis Data Streams](img/51-amazon-kinesis-data-streams.png)
 
@@ -645,7 +645,7 @@
 - Connects to Athena, Redshift, RDS, S3 and more; pay per user or per session.
 - Exam: “dashboards”, “visualize”, “BI for business users” → QuickSight.
 
-11. ## Management & Governance
+## 11. Management & Governance
 
 ![Amazon CloudWatch](img/58-amazon-cloudwatch.png)
 
@@ -680,7 +680,7 @@
 - Basic and Developer support plans get core checks only; Business support and above get the full set.
 - Exam: “recommendations to reduce cost or improve security”, “service limits” → Trusted Advisor.
 
-12. ## AI and ML
+## 12. AI and ML
 
 ![Amazon SageMaker AI](img/62-amazon-sagemaker-ai.png)
 
