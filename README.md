@@ -1,5 +1,20 @@
 # AWS SAA-C03 Study Note (concept)
 
+## Table of Contents
+
+- [1. AWS Fundamentals](#1-aws-fundamentals)
+- [2. Compute Services](#2-compute-services)
+- [3. Networking](#3-networking)
+- [4. Edge](#4-edge)
+- [5. Storage](#5-storage)
+- [6. Database](#6-database)
+- [7. Security](#7-security)
+- [8. Migrating to AWS](#8-migrating-to-aws)
+- [9. Application Integration](#9-application-integration)
+- [10. Analytics](#10-analytics)
+- [11. Management & Governance](#11-management--governance)
+- [12. AI and ML](#12-ai-and-ml)
+
 ## 1. AWS Fundamentals
 
 - Before the era of cloud computing
