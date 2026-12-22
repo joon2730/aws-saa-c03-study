@@ -5,7 +5,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 **How I studied**
 
 - **[AWS Cloud Practitioner Essentials](https://skillbuilder.aws/learn/94T2BEN85A/aws-cloud-practitioner-essentials/8D79F3AVR7)** (AWS Skill Builder): explains the main ideas of cloud computing clearly and simply, with examples. A good place to build the basics.
-- **[Adrian Cantrill's courses](https://learn.cantrill.io/)**: a little overwhelming, because there's a lot of content. But it was very helpful for understanding how cloud architecture works in depth, and the visual materials make complex designs easy to follow.
+- **[Adrian Cantrill's AWS Solutions Architect – Associate (SAA-C03) course](https://learn.cantrill.io/)**: a little overwhelming, because there's a lot of content. But it was very helpful for understanding how cloud architecture works in depth, and the visual materials make complex designs easy to follow.
 
 ## Table of Contents
 
