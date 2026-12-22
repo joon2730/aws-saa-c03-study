@@ -1,11 +1,11 @@
 # AWS SAA-C03 Study Note 2026
 
-I wrote this note while studying for the AWS Certified Solutions Architect – Associate (SAA-C03) exam. It covers the core concepts and services, with the keywords to look for in exam questions.
+I put this note together while preparing for the AWS Certified Solutions Architect – Associate (SAA-C03) exam. It walks through the core concepts and services, and points out the keywords that tend to show up in exam questions.
 
 **Helpful materials I found**
 
-- **[AWS Cloud Practitioner Essentials](https://skillbuilder.aws/learn/94T2BEN85A/aws-cloud-practitioner-essentials/8D79F3AVR7)** (AWS Skill Builder): explains the main ideas of cloud computing clearly and simply, with examples. A good place to build the basics.
-- **[Adrian Cantrill's AWS Solutions Architect – Associate (SAA-C03) course](https://learn.cantrill.io/)**: a little overwhelming, as it has a lot of content. But it was very helpful for understanding how cloud architecture works in depth, and the visual materials make complex designs easy to follow.
+- **[AWS Cloud Practitioner Essentials](https://skillbuilder.aws/learn/94T2BEN85A/aws-cloud-practitioner-essentials/8D79F3AVR7)** (AWS Skill Builder): a clear and approachable introduction to the main ideas of cloud computing, with plenty of practical examples. It's a great place to build the fundamentals before diving into the details.
+- **[Adrian Cantrill's AWS Solutions Architect – Associate (SAA-C03) course](https://learn.cantrill.io/)**: admittedly a bit overwhelming at first, as it covers a lot of material. That said, it's excellent for understanding how cloud architecture actually works under the hood, and its visual diagrams make even complex designs easy to follow.
 
 ## Table of Contents
 
