@@ -149,8 +149,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
   - **Fully managed (Lambda, DynamoDB, S3)**: no servers to manage; AWS handles the infrastructure, scaling and availability; you manage only your code, data and permissions.
 - **Access**: Management Console, CLI, SDKs, all through the same AWS APIs.
 
-[↑ Back to top](#table-of-contents)
-
 ## 2. Compute Services
 
 ### EC2
@@ -175,7 +173,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
   - **EC2 Instance Connect**: SSH from the browser or CLI. AWS pushes a temporary key for 60 seconds, so no key to manage. Still needs port 22.
   - **Session Manager (Systems Manager)**: shell access with no SSH key and no inbound port. The SSM Agent on the instance connects out to AWS; access is controlled by IAM and sessions can be logged to S3 or CloudWatch.
   - **Bastion host**: a jump server in a public subnet used to reach private instances. Session Manager removes the need for one.
-  - 🎯 **Exam:** “most secure”, “no open ports”, “no SSH keys”, “audit sessions” → Session Manager.
 - **Instance role**
   - An IAM role can be attached to an EC2 instance through an instance profile, so the instance can access allowed AWS resources with temporary credentials.
   - The temporary credentials are delivered through the instance metadata service (IMDS, 169.254.169.254), along with other metadata such as the instance ID, IP address and AMI ID. Permanent access keys are never stored on the instance.
@@ -253,9 +250,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
   - **Immutable**: new instances in a new ASG, then swap. Safest rollback.
   - **Blue/green**: a separate environment, then swap URLs.
 
-> [!TIP]
-> **Exam:** “deploy a web app quickly with least operational overhead” → Elastic Beanstalk.
-
 ### Compute comparison
 
 | Service | You manage servers? | Run time limit | Pick when |
@@ -265,8 +259,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 | ECS / EKS on EC2 | Yes | None | Containers, control over hosts |
 | ECS / EKS on Fargate | No | None | Containers, no servers |
 | Elastic Beanstalk | No (AWS sets it up) | None | Quick deploy of a web app |
-
-[↑ Back to top](#table-of-contents)
 
 ## 3. Networking
 
@@ -371,8 +363,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
   - **Multivalue answer**: up to 8 healthy records, simple spreading.
   - **IP-based**: by the user’s IP range.
 
-[↑ Back to top](#table-of-contents)
-
 ## 4. Edge
 
 ### CloudFront
@@ -416,8 +406,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - Faster uploads to S3 from far away. Files enter at the nearest edge location, then travel over AWS’s network to the bucket.
 - For large files uploaded from far away. Turn it on per bucket and use the accelerate endpoint.
 - Combine with multipart upload (splits a big file into parts sent in parallel).
-
-[↑ Back to top](#table-of-contents)
 
 ## 5. Storage
 
@@ -466,9 +454,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - Encryption with KMS. To encrypt an existing unencrypted volume: snapshot → copy with encryption → new volume.
 - **Instance store**: disks physically on the host. Very high IOPS and included in the price, but data is lost when the instance stops or the hardware fails. For caches, buffers, temporary data.
 
-> [!TIP]
-> **Exam:** temporary data + very high IOPS → instance store. Data that must survive → EBS.
-
 ### EFS
 
 ![EFS](img/21-efs.png)
@@ -478,9 +463,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - **Storage classes**: Standard and Infrequent Access (also One Zone versions), moved by lifecycle policies.
 - **Throughput modes**: Elastic, Bursting or Provisioned.
 
-> [!TIP]
-> **Exam:** “shared storage for many Linux instances” → EFS.
-
 ### FSx
 
 ![FSx](img/22-fsx.png)
@@ -489,9 +471,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - **FSx for Windows File Server**: SMB, Active Directory, NTFS permissions. For Windows file shares.
 - **FSx for Lustre**: very fast storage for HPC and ML; can link to an S3 bucket.
 - **FSx for NetApp ONTAP / OpenZFS**: move existing NetApp or ZFS workloads as they are.
-
-> [!TIP]
-> **Exam:** Windows + AD + SMB → FSx for Windows. HPC → FSx for Lustre.
 
 ### Storage Gateway
 
@@ -513,8 +492,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - One place to schedule, keep and copy backups for many services: EC2, EBS, RDS, Aurora, DynamoDB, EFS, FSx.
 - **Backup plan**: schedule + retention. Backup vault stores them; Vault Lock makes them undeletable (WORM).
 - Cross-Region and cross-account copies for disaster recovery.
-
-[↑ Back to top](#table-of-contents)
 
 ## 6. Database
 
@@ -541,9 +518,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
   - **IAM database authentication**: MySQL and PostgreSQL can log in with a short-lived token instead of a password.
 - **RDS Proxy**: pools and reuses connections. For Lambda opening many short connections; also speeds up failover.
 
-> [!TIP]
-> **Exam:** “no data loss, automatic failover” → Multi-AZ. “Read-heavy, reporting queries” → read replicas. “Survive a Regional outage” → cross-Region read replica. “Needs OS access” → EC2.
-
 ### Aurora
 
 ![Aurora](img/26-aurora.png)
@@ -569,9 +543,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - **Global Tables**: multi-Region, multi-active replication.
 - TTL deletes expired items automatically. Point-in-time recovery up to 35 days.
 
-> [!TIP]
-> **Exam:** “serverless”, “key-value”, “millions of requests per second”, “session data” → DynamoDB.
-
 ### ElastiCache
 
 ![ElastiCache](img/28-elasticache.png)
@@ -582,9 +553,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - **Uses**: caching query results, storing user sessions, leaderboards.
 - The app must be changed to use the cache (lazy loading or write-through).
 
-> [!TIP]
-> **Exam:** “reduce read load on RDS” or “store sessions” → ElastiCache. For DynamoDB → DAX.
-
 ### Redshift
 
 ![Redshift](img/29-redshift.png)
@@ -594,21 +562,13 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - **Redshift Spectrum**: queries data in S3 directly, without loading it.
 - Data loads from S3 (COPY), Kinesis Data Firehose or DMS.
 
-> [!TIP]
-> **Exam:** “analytics”, “BI”, “data warehouse” → Redshift. Not for day-to-day transactions.
-
 ### DocumentDB
 
 ![DocumentDB](img/30-documentdb.png)
 
 - Managed document database compatible with MongoDB. Storage across 3 AZs, like Aurora.
 
-> [!TIP]
-> **Exam:** “MongoDB workload, fully managed” → DocumentDB.
-
 - **Other purpose-built databases**: Neptune (graph), Keyspaces (Cassandra), Timestream (time series).
-
-[↑ Back to top](#table-of-contents)
 
 ## 7. Security
 
@@ -645,9 +605,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - Condition key aws:PrincipalOrgID: allows access only from accounts in your organization.
 - **Control Tower**: sets up a multi-account environment with guardrails automatically.
 
-> [!TIP]
-> **Exam:** “restrict what member accounts can do” → SCP.
-
 ### KMS
 
 ![KMS](img/33-kms.png)
@@ -667,9 +624,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - Safe storage for passwords, API keys and settings, so apps fetch them at runtime instead of hard-coding them.
 - **Secrets Manager**: automatic rotation (built in for RDS, Aurora, Redshift, DocumentDB), cross-Region replication. Paid per secret.
 - **SSM Parameter Store**: settings and secrets (SecureString encrypted with KMS). Free standard tier, no built-in rotation.
-
-> [!TIP]
-> **Exam:** “rotate database credentials automatically” → Secrets Manager. “Store configuration cheaply” → Parameter Store.
 
 ### ACM
 
@@ -696,9 +650,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - **Shield Standard**: free, automatic protection from common layer 3/4 DDoS attacks.
 - **Shield Advanced**: paid. Stronger DDoS protection, 24/7 response team, refunds for scaling costs during an attack.
 
-> [!TIP]
-> **Exam:** SQL injection or XSS → WAF. DDoS → Shield (Advanced when they want the response team).
-
 ### Network Firewall
 
 ![Network Firewall](img/38-network-firewall.png)
@@ -706,9 +657,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - Managed firewall for traffic in and out of a VPC, with stateful inspection, intrusion prevention and domain filtering.
 - Sits in its own firewall subnet; route tables send traffic through it. Can be central with Transit Gateway.
 - **Firewall Manager**: manages WAF, Shield, security groups and Network Firewall rules across all accounts in an organization.
-
-> [!TIP]
-> **Exam:** “deep packet inspection” or “filter all VPC traffic” → Network Firewall.
 
 ### GuardDuty · Inspector · Macie
 
@@ -720,9 +668,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - **Macie**: finds sensitive data such as personal information in S3.
 - **Security Hub**: one dashboard that collects findings from all of them.
 
-> [!TIP]
-> **Exam:** threats → GuardDuty. Vulnerabilities → Inspector. Personal data in S3 → Macie.
-
 ### CloudTrail & Config
 
 ![CloudTrail & Config](img/40-cloudtrail-config.png)
@@ -731,11 +676,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - **CloudTrail**: logs every API call: who, what, when, from where. 90 days of event history by default; a trail keeps logs in S3 long term; an organization trail covers every account.
 - **Config**: records each resource’s configuration over time and checks it against rules (e.g. “no public S3 buckets”). Can fix problems automatically with SSM.
 - **CloudWatch is different**: metrics, logs and alarms about performance, not who did what.
-
-> [!TIP]
-> **Exam:** “who changed the security group” → CloudTrail. “Track configuration changes / compliance” → Config.
-
-[↑ Back to top](#table-of-contents)
 
 ## 8. Migrating to AWS
 
@@ -781,8 +721,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - **7 Rs of migration**: Retire, Retain, Rehost, Relocate, Repurchase, Replatform, Refactor.
 - Migration Hub tracks migrations; Application Discovery Service collects data about on-premises servers for planning.
 
-[↑ Back to top](#table-of-contents)
-
 ## 9. Application Integration
 
 ### Amazon SQS
@@ -798,9 +736,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - **Retention**: 4 days by default, up to 14 days.
 - **Scaling consumers**: an Auto Scaling group based on queue length, or Lambda polling the queue.
 
-> [!TIP]
-> **Exam:** “decouple”, “buffer spikes”, “process asynchronously” → SQS. “Keep the order” → FIFO.
-
 ### Amazon SNS
 
 ![Amazon SNS](img/47-amazon-sns.png)
@@ -810,9 +745,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - **Fan-out**: one SNS topic feeding several SQS queues, so different systems process the same event independently.
 - **Message filtering**: each subscription receives only the messages that match its filter policy.
 - **FIFO topics**: ordered fan-out to SQS FIFO queues.
-
-> [!TIP]
-> **Exam:** “notify many”, “one event to several services” → SNS, often with SQS fan-out.
 
 ### Amazon EventBridge
 
@@ -824,9 +756,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - Archive and replay past events; event buses can be shared across accounts.
 - **vs SNS**: SNS is simple, high-throughput fan-out. EventBridge adds content-based routing and many AWS and SaaS event sources.
 
-> [!TIP]
-> **Exam:** “react to AWS service events”, “run a Lambda on a schedule”, “SaaS events” → EventBridge.
-
 ### AWS Step Functions
 
 ![AWS Step Functions](img/49-aws-step-functions.png)
@@ -836,19 +765,11 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - **Standard workflows**: run up to 1 year, exactly-once. Express workflows: high volume, up to 5 minutes.
 - Can pause for a human approval step and continue on a callback.
 
-> [!TIP]
-> **Exam:** “orchestrate multiple Lambda functions”, “multi-step process with retries” → Step Functions.
-
 ### Amazon MQ
 
 ![Amazon MQ](img/50-amazon-mq.png)
 
 - A managed message broker for Apache ActiveMQ and RabbitMQ, using standard protocols (AMQP, MQTT, STOMP, OpenWire).
-
-> [!TIP]
-> **Exam:** “migrate an existing on-premises message broker without changing code” → Amazon MQ. New cloud-native apps → SQS and SNS.
-
-[↑ Back to top](#table-of-contents)
 
 ## 10. Analytics
 
@@ -862,9 +783,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - **Retention**: 24 hours by default, up to 365 days, so data can be replayed.
 - **Consumers**: Lambda, apps using the KCL, Managed Service for Apache Flink.
 
-> [!TIP]
-> **Exam:** “real-time”, “custom processing”, “replay”, “multiple consumers” → Kinesis Data Streams.
-
 ### Amazon Data Firehose
 
 ![Amazon Data Firehose](img/52-amazon-data-firehose.png)
@@ -875,9 +793,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - Can transform records with Lambda and convert to Parquet or ORC on the way.
 - **vs Data Streams**: Firehose only delivers (no replay, no custom consumers); Data Streams lets you build your own processing.
 
-> [!TIP]
-> **Exam:** “load streaming data into S3/Redshift with the least effort” → Firehose.
-
 ### Amazon Athena
 
 ![Amazon Athena](img/53-amazon-athena.png)
@@ -885,9 +800,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - A serverless query service: run standard SQL directly on files in S3, with no servers or loading.
 - Pay per data scanned, so columnar formats (Parquet, ORC), compression and partitioning cut the cost.
 - Uses the Glue Data Catalog for table definitions.
-
-> [!TIP]
-> **Exam:** “ad hoc SQL on data in S3”, “serverless”, “analyze logs (CloudTrail, ALB)” → Athena.
 
 ### AWS Glue
 
@@ -897,18 +809,12 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - **Data Catalog**: a central list of table schemas, filled in automatically by crawlers. Used by Athena, Redshift Spectrum and EMR.
 - **ETL jobs**: Spark-based jobs that transform data, e.g. CSV to Parquet.
 
-> [!TIP]
-> **Exam:** “catalog data in S3”, “serverless ETL”, “convert to Parquet” → Glue.
-
 ### Amazon EMR
 
 ![Amazon EMR](img/55-amazon-emr.png)
 
 - A managed big data platform that runs Hadoop, Spark, Hive and other open-source frameworks on clusters of EC2 instances.
 - You control the cluster; Spot Instances for task nodes cut cost. Also available as EMR Serverless.
-
-> [!TIP]
-> **Exam:** “Hadoop”, “Spark”, “migrate an existing big data cluster” → EMR.
 
 ### Amazon OpenSearch Service
 
@@ -918,20 +824,12 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - Used for full-text search, log analytics and dashboards (OpenSearch Dashboards).
 - Often fed by Firehose or CloudWatch Logs.
 
-> [!TIP]
-> **Exam:** “search”, “full-text”, “log analytics with dashboards” → OpenSearch.
-
 ### Amazon QuickSight
 
 ![Amazon QuickSight](img/57-amazon-quicksight.png)
 
 - A serverless business intelligence service for interactive dashboards and reports.
 - Connects to Athena, Redshift, RDS, S3 and more; pay per user or per session.
-
-> [!TIP]
-> **Exam:** “dashboards”, “visualize”, “BI for business users” → QuickSight.
-
-[↑ Back to top](#table-of-contents)
 
 ## 11. Management & Governance
 
@@ -946,9 +844,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - Dashboards for a single view of metrics.
 - **vs CloudTrail**: CloudWatch is about performance and health; CloudTrail records who called which API.
 
-> [!TIP]
-> **Exam:** “monitor”, “alarm when CPU is high”, “memory metrics”, “centralize logs” → CloudWatch.
-
 ### AWS CloudFormation
 
 ![AWS CloudFormation](img/59-aws-cloudformation.png)
@@ -957,9 +852,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - **Repeatable**: the same template builds identical environments (dev, prod, DR Region).
 - Change sets preview updates; deleting a stack removes its resources.
 - StackSets deploy one template across many accounts and Regions.
-
-> [!TIP]
-> **Exam:** “repeatable”, “infrastructure as code”, “replicate the environment in another Region” → CloudFormation.
 
 ### AWS Systems Manager
 
@@ -970,9 +862,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - **Patch Manager**: automated OS patching. Run Command: run a script on many instances at once.
 - **Parameter Store**: stores settings and secrets.
 
-> [!TIP]
-> **Exam:** “patch a fleet”, “run commands at scale”, “no SSH” → Systems Manager.
-
 ### AWS Trusted Advisor
 
 ![AWS Trusted Advisor](img/61-aws-trusted-advisor.png)
@@ -980,11 +869,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - A service that checks your account against AWS best practices and recommends fixes.
 - **Categories**: cost optimization, performance, security, fault tolerance, service limits (quotas).
 - Basic and Developer support plans get core checks only; Business support and above get the full set.
-
-> [!TIP]
-> **Exam:** “recommendations to reduce cost or improve security”, “service limits” → Trusted Advisor.
-
-[↑ Back to top](#table-of-contents)
 
 ## 12. AI and ML
 
@@ -997,9 +881,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - **Inference options**: real-time endpoints, serverless inference, asynchronous inference, batch transform.
 - Training can run on Spot Instances to cut cost.
 
-> [!TIP]
-> **Exam:** “build and train a custom model”, “data scientists”, “deploy an ML model” → SageMaker.
-
 ### Amazon Bedrock
 
 ![Amazon Bedrock](img/63-amazon-bedrock.png)
@@ -1008,9 +889,6 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - Customize models with your own data: fine-tuning, or RAG through Knowledge Bases.
 - Agents can call APIs and tools to complete multi-step tasks; Guardrails filter harmful or off-topic content.
 - Your data isn’t used to train the base models, and can stay private in your VPC (PrivateLink).
-
-> [!TIP]
-> **Exam:** “generative AI”, “foundation model”, “chatbot with company documents” → Bedrock.
 
 - **Pre-trained AI services**: call an API, no ML expertise or training needed.
 
@@ -1025,6 +903,3 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
   | Lex | Chatbots with voice and text (the engine behind Alexa) |
   | Kendra | Intelligent search across company documents |
   | Personalize | Real-time recommendations |
-  - 🎯 **Exam:** match the task to the service, e.g. “detect faces in photos” → Rekognition, “extract data from invoices” → Textract, “call-center audio to text” → Transcribe.
-
-[↑ Back to top](#table-of-contents)
