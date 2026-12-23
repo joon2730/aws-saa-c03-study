@@ -92,18 +92,19 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ## 1. AWS Fundamentals
 
-### Before the era of cloud computing
+### Benefits of Cloud Computing
 
-- Companies purchased and maintained their own servers (on-premises).
+- Before cloud computing
+  - Companies purchased and maintained their own servers (on-premises).
   - Huge upfront cost for the initial investment.
   - Accurately estimating the required server capacity is difficult, especially for new services.
   - Prone to over-provisioning, which leads to unnecessary cost.
 
-### With cloud computing
+- With cloud computing
 
-- **No upfront cost**: companies can optimize costs with various pricing options, including On-Demand, Spot and Savings Plans.
-- **No capacity guessing**: scale in and out with demand, costs aligned with usage (fixed → variable costs).
-- Supports many features that help build security, reliability (HA/DR) and scalability.
+  - **No upfront cost**: companies can optimize costs with various pricing options, including On-Demand, Spot and Savings Plans.
+  - **No capacity guessing**: scale in and out with demand, costs aligned with usage (fixed → variable costs).
+  - Supports many features that help build security, reliability (HA/DR) and scalability.
 
 ### AWS Global Infrastructure
 
