@@ -9,86 +9,20 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ## Table of Contents
 
-- [1. AWS Fundamentals](#1-aws-fundamentals)
-  - [Before the era of cloud computing](#before-the-era-of-cloud-computing)
-  - [With cloud computing](#with-cloud-computing)
-  - [AWS Global Infrastructure](#aws-global-infrastructure)
-  - [The AWS Shared Responsibility Model](#the-aws-shared-responsibility-model)
-  - [AWS Well-Architected Framework](#aws-well-architected-framework)
-  - [Services in AWS](#services-in-aws)
-- [2. Compute Services](#2-compute-services)
-  - [EC2](#ec2)
-  - [Lambda](#lambda)
-  - [ECS](#ecs)
-  - [EKS](#eks)
-  - [Fargate](#fargate)
-  - [Elastic Beanstalk](#elastic-beanstalk)
-  - [Compute comparison](#compute-comparison)
-- [3. Networking](#3-networking)
-  - [VPC](#vpc)
-  - [Elastic Load Balancing](#elastic-load-balancing)
-  - [VPC Endpoints](#vpc-endpoints)
-  - [VPC Peering & Transit Gateway](#vpc-peering--transit-gateway)
-  - [Site-to-Site VPN & Client VPN](#site-to-site-vpn--client-vpn)
-  - [Direct Connect](#direct-connect)
-  - [Route 53](#route-53)
-- [4. Edge](#4-edge)
-  - [CloudFront](#cloudfront)
-  - [Global Accelerator](#global-accelerator)
-  - [S3 Transfer Acceleration](#s3-transfer-acceleration)
-- [5. Storage](#5-storage)
-  - [S3](#s3)
-  - [EBS & Instance store](#ebs--instance-store)
-  - [EFS](#efs)
-  - [FSx](#fsx)
-  - [Storage Gateway](#storage-gateway)
-  - [AWS Backup](#aws-backup)
-- [6. Database](#6-database)
-  - [RDS](#rds)
-  - [Aurora](#aurora)
-  - [DynamoDB](#dynamodb)
-  - [ElastiCache](#elasticache)
-  - [Redshift](#redshift)
-  - [DocumentDB](#documentdb)
-- [7. Security](#7-security)
-  - [IAM](#iam)
-  - [Organizations](#organizations)
-  - [KMS](#kms)
-  - [Secrets Manager & Parameter Store](#secrets-manager--parameter-store)
-  - [ACM](#acm)
-  - [Cognito](#cognito)
-  - [WAF & Shield](#waf--shield)
-  - [Network Firewall](#network-firewall)
-  - [GuardDuty · Inspector · Macie](#guardduty--inspector--macie)
-  - [CloudTrail & Config](#cloudtrail--config)
-- [8. Migrating to AWS](#8-migrating-to-aws)
-  - [Snow Family](#snow-family)
-  - [DataSync](#datasync)
-  - [DMS](#dms)
-  - [Transfer Family](#transfer-family)
-  - [Application Migration Service](#application-migration-service)
-- [9. Application Integration](#9-application-integration)
-  - [Amazon SQS](#amazon-sqs)
-  - [Amazon SNS](#amazon-sns)
-  - [Amazon EventBridge](#amazon-eventbridge)
-  - [AWS Step Functions](#aws-step-functions)
-  - [Amazon MQ](#amazon-mq)
-- [10. Analytics](#10-analytics)
-  - [Amazon Kinesis Data Streams](#amazon-kinesis-data-streams)
-  - [Amazon Data Firehose](#amazon-data-firehose)
-  - [Amazon Athena](#amazon-athena)
-  - [AWS Glue](#aws-glue)
-  - [Amazon EMR](#amazon-emr)
-  - [Amazon OpenSearch Service](#amazon-opensearch-service)
-  - [Amazon QuickSight](#amazon-quicksight)
-- [11. Management & Governance](#11-management--governance)
-  - [Amazon CloudWatch](#amazon-cloudwatch)
-  - [AWS CloudFormation](#aws-cloudformation)
-  - [AWS Systems Manager](#aws-systems-manager)
-  - [AWS Trusted Advisor](#aws-trusted-advisor)
-- [12. AI and ML](#12-ai-and-ml)
-  - [Amazon SageMaker AI](#amazon-sagemaker-ai)
-  - [Amazon Bedrock](#amazon-bedrock)
+| Section | Topics |
+| --- | --- |
+| **[1. AWS Fundamentals](#1-aws-fundamentals)** | [Benefits of Cloud Computing](#benefits-of-cloud-computing) · [AWS Global Infrastructure](#aws-global-infrastructure) · [The AWS Shared Responsibility Model](#the-aws-shared-responsibility-model) · [AWS Well-Architected Framework](#aws-well-architected-framework) · [Services in AWS](#services-in-aws) |
+| **[2. Compute Services](#2-compute-services)** | [EC2](#ec2) · [Lambda](#lambda) · [ECS](#ecs) · [EKS](#eks) · [Fargate](#fargate) · [Elastic Beanstalk](#elastic-beanstalk) · [Compute comparison](#compute-comparison) |
+| **[3. Networking](#3-networking)** | [VPC](#vpc) · [Elastic Load Balancing](#elastic-load-balancing) · [VPC Endpoints](#vpc-endpoints) · [VPC Peering & Transit Gateway](#vpc-peering--transit-gateway) · [Site-to-Site VPN & Client VPN](#site-to-site-vpn--client-vpn) · [Direct Connect](#direct-connect) · [Route 53](#route-53) |
+| **[4. Edge](#4-edge)** | [CloudFront](#cloudfront) · [Global Accelerator](#global-accelerator) · [S3 Transfer Acceleration](#s3-transfer-acceleration) |
+| **[5. Storage](#5-storage)** | [S3](#s3) · [EBS & Instance store](#ebs--instance-store) · [EFS](#efs) · [FSx](#fsx) · [Storage Gateway](#storage-gateway) · [AWS Backup](#aws-backup) |
+| **[6. Database](#6-database)** | [RDS](#rds) · [Aurora](#aurora) · [DynamoDB](#dynamodb) · [ElastiCache](#elasticache) · [Redshift](#redshift) · [DocumentDB](#documentdb) |
+| **[7. Security](#7-security)** | [IAM](#iam) · [Organizations](#organizations) · [KMS](#kms) · [Secrets Manager & Parameter Store](#secrets-manager--parameter-store) · [ACM](#acm) · [Cognito](#cognito) · [WAF & Shield](#waf--shield) · [Network Firewall](#network-firewall) · [GuardDuty, Inspector, Macie](#guardduty--inspector--macie) · [CloudTrail & Config](#cloudtrail--config) |
+| **[8. Migrating to AWS](#8-migrating-to-aws)** | [Snow Family](#snow-family) · [DataSync](#datasync) · [DMS](#dms) · [Transfer Family](#transfer-family) · [Application Migration Service](#application-migration-service) |
+| **[9. Application Integration](#9-application-integration)** | [SQS](#amazon-sqs) · [SNS](#amazon-sns) · [EventBridge](#amazon-eventbridge) · [Step Functions](#aws-step-functions) · [MQ](#amazon-mq) |
+| **[10. Analytics](#10-analytics)** | [Kinesis Data Streams](#amazon-kinesis-data-streams) · [Data Firehose](#amazon-data-firehose) · [Athena](#amazon-athena) · [Glue](#aws-glue) · [EMR](#amazon-emr) · [OpenSearch Service](#amazon-opensearch-service) · [QuickSight](#amazon-quicksight) |
+| **[11. Management & Governance](#11-management--governance)** | [CloudWatch](#amazon-cloudwatch) · [CloudFormation](#aws-cloudformation) · [Systems Manager](#aws-systems-manager) · [Trusted Advisor](#aws-trusted-advisor) |
+| **[12. AI and ML](#12-ai-and-ml)** | [SageMaker AI](#amazon-sagemaker-ai) · [Bedrock](#amazon-bedrock) |
 
 ## 1. AWS Fundamentals
 
@@ -154,7 +88,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### EC2
 
-![EC2](img/02-ec2.png)
+<img src="img/icons/ec2.svg" width="28" align="absmiddle" alt=""> &nbsp;Elastic Compute Cloud
 
 - Virtual servers rented from AWS. You manage the OS and apps; AWS manages the hardware and hypervisor.
 - **AZ-level service**: an instance runs in one subnet in one AZ. If that AZ fails, so does the instance → run instances in multiple AZs for HA.
@@ -186,7 +120,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### Lambda
 
-![Lambda](img/03-lambda.png)
+<img src="img/icons/lambda.svg" width="28" align="absmiddle" alt=""> &nbsp;Serverless functions
 
 - Code that runs on AWS only when an event triggers it. You write the function; AWS runs and scales the servers.
 - **Limits**: max 15 min per run, up to 10 GB memory (CPU scales with memory), container image up to 10 GB.
@@ -203,7 +137,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### ECS
 
-![ECS](img/04-ecs.png)
+<img src="img/icons/ecs.svg" width="28" align="absmiddle" alt=""> &nbsp;Elastic Container Service
 
 - Containers run and managed by AWS. You define the containers; AWS starts, scales and restarts them.
 - **Container**: an app packaged with its libraries and settings as an image, so it runs the same everywhere.
@@ -221,7 +155,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### EKS
 
-![EKS](img/05-eks.png)
+<img src="img/icons/eks.svg" width="28" align="absmiddle" alt=""> &nbsp;Elastic Kubernetes Service
 
 - Kubernetes run by AWS. AWS manages the control plane across multiple AZs; you run your workloads.
 - **Pod**: Kubernetes’ smallest unit, one or more containers (like an ECS task).
@@ -231,7 +165,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### Fargate
 
-![Fargate](img/06-fargate.png)
+<img src="img/icons/fargate.svg" width="28" align="absmiddle" alt=""> &nbsp;Serverless containers
 
 - Containers without servers, for ECS and EKS. You set CPU and memory per task; AWS runs the servers underneath.
 - No instances to choose, patch or scale. Billed per vCPU and memory per second.
@@ -240,7 +174,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### Elastic Beanstalk
 
-![Elastic Beanstalk](img/07-elastic-beanstalk.png)
+<img src="img/icons/elastic-beanstalk.svg" width="28" align="absmiddle" alt=""> &nbsp;Platform as a service
 
 - A web app deployed from just your code. You upload the code (Java, .NET, Node.js, Python, PHP, Ruby, Go, Docker), and AWS sets up EC2, Auto Scaling, ELB and monitoring.
 - You still own and can change those resources. Beanstalk itself is free; you pay for what it creates.
@@ -265,7 +199,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### VPC
 
-![VPC](img/08-vpc.png)
+<img src="img/icons/vpc.svg" width="28" align="absmiddle" alt=""> &nbsp;Virtual Private Cloud
 
 - Your own private network inside AWS, in one Region. You choose its IP range and how it connects to the internet.
 - **CIDR block**: the VPC’s IP range (e.g. 10.0.0.0/16). Don’t overlap with other VPCs or on-premises networks, or you can’t connect them later.
@@ -287,7 +221,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### Elastic Load Balancing
 
-![Elastic Load Balancing](img/10-elastic-load-balancing.png)
+<img src="img/icons/elastic-load-balancing.svg" width="28" align="absmiddle" alt=""> &nbsp;ALB · NLB · GWLB
 
 - Incoming traffic spread across many targets in multiple AZs. Unhealthy targets stop getting traffic.
 - **Types**
@@ -303,7 +237,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### VPC Endpoints
 
-![VPC Endpoints](img/11-vpc-endpoints.png)
+<img src="img/icons/vpc-endpoints.svg" width="28" align="absmiddle" alt=""> &nbsp;Gateway · Interface (PrivateLink)
 
 - **PrivateLink**: a scalable technology that lets clients in a VPC reach services outside it privately, as if they were in the VPC, with no internet connection.
 - **Gateway endpoint**: an older option that doesn’t use PrivateLink. S3 and DynamoDB only, added as a route in the route table, free. Works only from inside the VPC.
@@ -312,7 +246,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### VPC Peering & Transit Gateway
 
-![VPC Peering & Transit Gateway](img/12-vpc-peering-transit-gateway.png)
+<img src="img/icons/vpc-peering-transit-gateway.svg" width="28" align="absmiddle" alt=""> &nbsp;Connecting VPCs
 
 - Private connections between VPCs.
 - **VPC Peering**: a direct one-to-one link between two VPCs, across accounts and Regions.
@@ -323,7 +257,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### Site-to-Site VPN & Client VPN
 
-![Site-to-Site VPN & Client VPN](img/13-site-to-site-vpn-client-vpn.png)
+<img src="img/icons/site-to-site-vpn-client-vpn.svg" width="28" align="absmiddle" alt=""> &nbsp;Encrypted tunnels over the internet
 
 - Encrypted connections into AWS over the public internet.
 - **Site-to-Site VPN**: links a whole office or data center to a VPC.
@@ -334,7 +268,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### Direct Connect
 
-![Direct Connect](img/14-direct-connect.png)
+<img src="img/icons/direct-connect.svg" width="28" align="absmiddle" alt=""> &nbsp;Private line to AWS
 
 - A dedicated physical line from your data center to AWS, not over the internet.
 - Consistent speed and latency. 1, 10 or 100 Gbps dedicated, or smaller hosted connections. Takes weeks to set up.
@@ -345,7 +279,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### Route 53
 
-![Route 53](img/15-route-53.png)
+<img src="img/icons/route-53.svg" width="28" align="absmiddle" alt=""> &nbsp;DNS
 
 - **AWS’s DNS**: turns names like example.com into IP addresses, and checks whether endpoints are healthy.
 - **Hosted zone**: the DNS records for a domain. Public (internet) or private (inside your VPCs).
@@ -368,7 +302,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### CloudFront
 
-![CloudFront](img/16-cloudfront.png)
+<img src="img/icons/cloudfront.svg" width="28" align="absmiddle" alt=""> &nbsp;Content delivery network (CDN)
 
 - Copies of your content cached near users around the world (a CDN). Pages load faster and your origin servers get fewer requests.
 - **Edge location**: a small AWS site for caching, separate from Regions and AZs. There are hundreds worldwide.
@@ -390,7 +324,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### Global Accelerator
 
-![Global Accelerator](img/17-global-accelerator.png)
+<img src="img/icons/global-accelerator.svg" width="28" align="absmiddle" alt=""> &nbsp;Fast path over the AWS network
 
 - A faster, more reliable path into your app for users around the world. Traffic enters AWS’s private network at the nearest edge location instead of crossing the public internet.
 - **2 static anycast IPs**: fixed entry points for the app. Endpoints behind them can change without clients noticing.
@@ -402,7 +336,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### S3 Transfer Acceleration
 
-![S3 Transfer Acceleration](img/18-s3-transfer-acceleration.png)
+<img src="img/icons/s3-transfer-acceleration.svg" width="28" align="absmiddle" alt=""> &nbsp;Faster uploads to S3 via edge locations
 
 - Faster uploads to S3 from far away. Files enter at the nearest edge location, then travel over AWS’s network to the bucket.
 - For large files uploaded from far away. Turn it on per bucket and use the accelerate endpoint.
@@ -412,7 +346,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### S3
 
-![S3](img/19-s3.png)
+<img src="img/icons/s3.svg" width="28" align="absmiddle" alt=""> &nbsp;Simple Storage Service
 
 - Object storage for any amount of data. Files are stored as objects in buckets and reached over HTTPS; AWS handles durability (11 nines) and scaling.
 - **Bucket**: container for objects. Name is globally unique; the bucket lives in one Region.
@@ -444,7 +378,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### EBS & Instance store
 
-![EBS & Instance store](img/20-ebs-instance-store.png)
+<img src="img/icons/ebs-instance-store.svg" width="28" align="absmiddle" alt=""> &nbsp;Block storage for EC2
 
 - Network disks for EC2 that keep their data when the instance stops. A volume lives in one AZ and attaches to instances in that AZ.
 - **Volume types**
@@ -457,7 +391,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### EFS
 
-![EFS](img/21-efs.png)
+<img src="img/icons/efs.svg" width="28" align="absmiddle" alt=""> &nbsp;Elastic File System
 
 - Shared file system for Linux that many EC2 instances, containers and Lambda functions mount at the same time, across AZs. Grows and shrinks on its own.
 - NFS protocol, Linux only. A mount target in each AZ.
@@ -466,7 +400,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### FSx
 
-![FSx](img/22-fsx.png)
+<img src="img/icons/fsx.svg" width="28" align="absmiddle" alt=""> &nbsp;Managed Windows / Lustre file systems
 
 - Managed file systems from other vendors, for when EFS doesn’t fit.
 - **FSx for Windows File Server**: SMB, Active Directory, NTFS permissions. For Windows file shares.
@@ -475,7 +409,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### Storage Gateway
 
-![Storage Gateway](img/23-storage-gateway.png)
+<img src="img/icons/storage-gateway.svg" width="28" align="absmiddle" alt=""> &nbsp;On-premises access to AWS storage
 
 - A virtual appliance in your data center that lets local apps use AWS storage, with a local cache for recent data.
 
@@ -488,7 +422,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### AWS Backup
 
-![AWS Backup](img/24-aws-backup.png)
+<img src="img/icons/backup.svg" width="28" align="absmiddle" alt=""> &nbsp;Central backups
 
 - One place to schedule, keep and copy backups for many services: EC2, EBS, RDS, Aurora, DynamoDB, EFS, FSx.
 - **Backup plan**: schedule + retention. Backup vault stores them; Vault Lock makes them undeletable (WORM).
@@ -498,7 +432,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### RDS
 
-![RDS](img/25-rds.png)
+<img src="img/icons/rds.svg" width="28" align="absmiddle" alt=""> &nbsp;Relational Database Service
 
 - A managed relational database service for MySQL, PostgreSQL, MariaDB, Oracle and SQL Server. Each DB instance runs on its own compute with its own EBS storage; AWS handles patching, backups and failover, and you choose the instance size and storage.
 - **vs a database on EC2**: EC2 gives full control (OS access, any engine or plugin) but you run everything yourself. RDS trades that control for much less operational work.
@@ -521,7 +455,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### Aurora
 
-![Aurora](img/26-aurora.png)
+<img src="img/icons/aurora.svg" width="28" align="absmiddle" alt=""> &nbsp;AWS-built relational database
 
 - A fully managed relational database engine designed by AWS for high performance and reliability, compatible with MySQL and PostgreSQL. Unlike RDS, where each DB instance has its own storage, Aurora runs as a DB cluster that separates compute from storage.
 - **DB cluster**
@@ -533,7 +467,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### DynamoDB
 
-![DynamoDB](img/27-dynamodb.png)
+<img src="img/icons/dynamodb.svg" width="28" align="absmiddle" alt=""> &nbsp;Serverless NoSQL
 
 - Serverless NoSQL key-value database with single-digit millisecond latency at any scale. No servers to manage; access is controlled by IAM.
 - Table → items → attributes. Primary key: partition key, optionally with a sort key.
@@ -546,7 +480,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### ElastiCache
 
-![ElastiCache](img/28-elasticache.png)
+<img src="img/icons/elasticache.svg" width="28" align="absmiddle" alt=""> &nbsp;In-memory cache
 
 - Managed in-memory cache placed in front of a database for sub-millisecond reads.
 - **Redis OSS / Valkey**: replication, Multi-AZ failover, backups, rich data types.
@@ -556,7 +490,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### Redshift
 
-![Redshift](img/29-redshift.png)
+<img src="img/icons/redshift.svg" width="28" align="absmiddle" alt=""> &nbsp;Data warehouse
 
 - **Data warehouse for analytics**: SQL queries over large amounts of structured data, stored in columns.
 - **Cluster**: a leader node plus compute nodes, in one AZ. Redshift Serverless also available.
@@ -565,7 +499,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### DocumentDB
 
-![DocumentDB](img/30-documentdb.png)
+<img src="img/icons/documentdb.svg" width="28" align="absmiddle" alt=""> &nbsp;MongoDB-compatible
 
 - Managed document database compatible with MongoDB. Storage across 3 AZs, like Aurora.
 
@@ -575,29 +509,65 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### IAM
 
-![IAM](img/31-iam.png)
+<img src="img/icons/iam.svg" width="28" align="absmiddle" alt=""> &nbsp;Identity and Access Management
 
-- A central service that controls who can do what in your AWS account, for both your team members and your own applications or services. Global and free.
-- **IAM User**
-  - A person or app with long-term credentials: a password for the console, access keys for the CLI/SDK.
-- **Root user**:
-  - full access to everything. Protect it with MFA and don’t use it day to day.
-- **IAM Group**
-  - A set of users that share the same permissions (e.g. Developers, Admins). Groups can’t contain other groups.
-- **IAM Role**
-  - An identity with temporary credentials that trusted principals can assume: AWS services (EC2, Lambda), users in other accounts, or federated users.
-- **Identity federation**
-  - Lets users from an external identity provider (Active Directory, Google, SAML or OIDC) sign in and assume an IAM role, without creating IAM users. IAM Identity Center offers this as single sign-on across many accounts.
-- **Policy**: a JSON document with Effect, Action, Resource and Condition.
-  - **Rules of thumb (deny-allow-deny)**:
-    - An explicit Deny beats any Allow. If nothing allows an action, it’s denied by default.
-    - **Same account**: an Allow in either an identity-based or a resource-based policy is enough. Cross-account: both must allow.
-  - **Identity-based**: attached to a user, group or role.
-  - **Resource-based**: attached to a resource (e.g. S3 bucket policy).
+- A global service that controls who can do what in your AWS account.
+- **How a request works**
+  1. **Principal**: a person or app sends a request to AWS.
+  2. **Authentication**: the principal proves its identity, e.g. with a password or access keys.
+  3. **Authorization**: AWS checks the policies to see what that identity can do.
+- **ARN**: a unique name for one resource across all AWS accounts.
+  - **Format**: `arn:partition:service:region:account-id:resource`
+  - `arn:aws:s3:::photos` is the bucket; `arn:aws:s3:::photos/*` is the objects inside. One doesn’t include the other.
+- **Policy**: a JSON document that allows or denies actions.
+
+  ```json
+  {
+    "Version": "2012-10-17",
+    "Statement": [{
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::photos/*"
+    }]
+  }
+  ```
+
+- **Where a policy is attached**
+
+  | | Identity-based | Resource-based |
+  | --- | --- | --- |
+  | Attached to | User, group or role | Resource, e.g. S3 bucket |
+  | Answers | What can I do? | Who can use me? |
+
+- **Which policy wins**
+  1. An explicit Deny always wins.
+  2. Otherwise, one Allow is enough.
+     - **Exception, KMS keys**: an identity-based policy works only if the key policy turns this on. The default key policy does.
+  3. With neither, the request is denied.
+- **Managed vs inline** (identity-based policies)
+  - **Managed**: reusable. Attach one policy to many identities.
+  - **Inline**: belongs to one identity. For exceptions.
+- **Identities**
+
+  | | What it is | Credentials |
+  | --- | --- | --- |
+  | Root user | The account owner, with full access. Turn on MFA and avoid daily use | Long-term |
+  | User | One person or app you can name | Long-term |
+  | Group | A set of users that share permissions | None |
+  | Role | An identity that others borrow for a while | Temporary |
+
+  - **Prefer a role over a user** when possible, e.g. for AWS services, other accounts and external logins.
+    - A role gives temporary credentials. If someone steals them, they stop working within hours.
+    - A user’s access key never expires. If someone steals it, they can use it until you disable it.
+  - **Limits**: 5,000 users per account, 10 groups per user. So an app with many customers uses federation, not IAM users.
+- **Access from another account**: both accounts must allow it. Two ways:
+  - **Resource-based policy**: name the outside user in it, e.g. in a bucket policy. For sharing one resource.
+  - **Role**: let them borrow a role in your account. For access to many services.
+- **Federation**: sign in with an outside account (Google, Active Directory), then get a role. For employees across many AWS accounts, use IAM Identity Center.
 
 ### Organizations
 
-![Organizations](img/32-organizations.png)
+<img src="img/icons/organizations.svg" width="28" align="absmiddle" alt=""> &nbsp;Multi-account management
 
 - Manages many AWS accounts from one management account.
 - **OUs (organizational units)**: groups of accounts, e.g. Prod, Dev.
@@ -608,19 +578,30 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### KMS
 
-![KMS](img/33-kms.png)
+<img src="img/icons/kms.svg" width="28" align="absmiddle" alt=""> &nbsp;Key Management Service
 
-- Creates and manages the encryption keys used by AWS services like S3, EBS and RDS. Keys never leave KMS unencrypted.
-- **Key types**: AWS managed (aws/s3 etc.), customer managed (you control the policy and rotation, can disable), AWS owned.
-- **Key policy**: who can use and manage the key. Every use is logged in CloudTrail.
-- Automatic yearly rotation for customer managed keys.
-- Keys are Regional; multi-Region keys exist for cross-Region encryption.
-- **Envelope encryption**: a data key encrypts the data, and the KMS key encrypts the data key.
-- **CloudHSM**: a dedicated hardware security module that only you control. For strict compliance.
+- A Regional service that keeps encryption keys safe and controls who can use them. S3, EBS and RDS use it to encrypt your data.
+- **How it works**
+  - A KMS key never leaves KMS unencrypted. To use it, you or an AWS service must ask KMS.
+  - So every use can be checked (who is allowed) and logged (in CloudTrail).
+  - KMS directly encrypts only up to 4 KB. For larger data, it gives out a data key to encrypt the data with, and the KMS key protects that data key. This is [envelope encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html).
+- **Who can use a key**
+  - Each KMS key has a **key policy**, a resource-based policy that says who can use and manage it.
+  - Access to the data isn’t enough: reading an encrypted S3 object needs both `s3:GetObject` and `kms:Decrypt`.
+- **Two types of KMS keys**
+
+  | | AWS managed key | Customer managed key |
+  | --- | --- | --- |
+  | Who controls it | AWS | You |
+  | Change the key policy | No, so it can’t be shared with another account | Yes |
+  | Rotation | Every year | You turn it on; every year by default |
+
+- **Multi-Region keys**: a KMS key normally works only in its own Region. These work in several.
+- **CloudHSM**: your own dedicated hardware for keys, when compliance doesn’t allow a shared service.
 
 ### Secrets Manager & Parameter Store
 
-![Secrets Manager & Parameter Store](img/34-secrets-manager-parameter-store.png)
+<img src="img/icons/secrets-manager-parameter-store.svg" width="28" align="absmiddle" alt=""> &nbsp;AWS Secrets Manager &amp; SSM Parameter Store
 
 - Safe storage for passwords, API keys and settings, so apps fetch them at runtime instead of hard-coding them.
 - **Secrets Manager**: automatic rotation (built in for RDS, Aurora, Redshift, DocumentDB), cross-Region replication. Paid per secret.
@@ -628,7 +609,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### ACM
 
-![ACM](img/35-acm.png)
+<img src="img/icons/acm.svg" width="28" align="absmiddle" alt=""> &nbsp;Certificate Manager
 
 - Free public SSL/TLS certificates for HTTPS, renewed automatically.
 - Used with ELB, CloudFront and API Gateway, not installed directly on EC2.
@@ -636,7 +617,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### Cognito
 
-![Cognito](img/36-cognito.png)
+<img src="img/icons/cognito.svg" width="28" align="absmiddle" alt=""> &nbsp;Sign-in for app users
 
 - Sign-up and sign-in for the users of your web or mobile app (not for AWS staff).
 - **User pools**: user directory and login (email/password, Google, Facebook, SAML). Returns tokens; works with ALB and API Gateway.
@@ -644,7 +625,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### WAF & Shield
 
-![WAF & Shield](img/37-waf-shield.png)
+<img src="img/icons/waf-shield.svg" width="28" align="absmiddle" alt=""> &nbsp;Web and DDoS protection
 
 - Protection for web apps against common attacks and DDoS.
 - **WAF**: layer 7 firewall on CloudFront, ALB, API Gateway and AppSync. A web ACL holds rules: SQL injection, XSS, IP lists, geo match, rate limits, AWS Managed Rules.
@@ -653,7 +634,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### Network Firewall
 
-![Network Firewall](img/38-network-firewall.png)
+<img src="img/icons/network-firewall.svg" width="28" align="absmiddle" alt=""> &nbsp;VPC traffic inspection
 
 - Managed firewall for traffic in and out of a VPC, with stateful inspection, intrusion prevention and domain filtering.
 - Sits in its own firewall subnet; route tables send traffic through it. Can be central with Transit Gateway.
@@ -661,7 +642,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### GuardDuty · Inspector · Macie
 
-![GuardDuty · Inspector · Macie](img/39-guardduty-inspector-macie.png)
+<img src="img/icons/guardduty-inspector-macie.svg" width="28" align="absmiddle" alt=""> &nbsp;Threat &amp; data detection
 
 - Three services that find problems for you.
 - **GuardDuty**: threat detection using ML on CloudTrail, VPC Flow Logs and DNS logs (e.g. crypto mining, unusual API calls). One click to turn on.
@@ -671,7 +652,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### CloudTrail & Config
 
-![CloudTrail & Config](img/40-cloudtrail-config.png)
+<img src="img/icons/cloudtrail-config.svg" width="28" align="absmiddle" alt=""> &nbsp;Who did what · how it's configured
 
 - Records of what happened in your account and how your resources are set up.
 - **CloudTrail**: logs every API call: who, what, when, from where. 90 days of event history by default; a trail keeps logs in S3 long term; an organization trail covers every account.
@@ -682,7 +663,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### Snow Family
 
-![Snow Family](img/41-snow-family.png)
+<img src="img/icons/snow-family.svg" width="28" align="absmiddle" alt=""> &nbsp;Offline data transfer devices
 
 - Physical devices AWS ships to you to move large amounts of data offline, when the network is too slow.
 - **Snowball Edge Storage Optimized**: about 80 TB usable. Compute Optimized: also runs EC2/Lambda at the edge.
@@ -691,7 +672,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### DataSync
 
-![DataSync](img/42-datasync.png)
+<img src="img/icons/datasync.svg" width="28" align="absmiddle" alt=""> &nbsp;Online data transfer
 
 - Online service that copies large numbers of files over the network, between on-premises and AWS or between AWS storage services.
 - Agent on premises (NFS, SMB, HDFS, object storage) → S3, EFS or FSx. Scheduled, encrypted, verifies data, keeps permissions and metadata.
@@ -699,7 +680,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### DMS
 
-![DMS](img/43-dms.png)
+<img src="img/icons/dms.svg" width="28" align="absmiddle" alt=""> &nbsp;Database Migration Service
 
 - Moves databases to AWS while the source database keeps running.
 - Full load + CDC (change data capture) keeps the target in sync until cutover, for minimal downtime.
@@ -708,14 +689,14 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### Transfer Family
 
-![Transfer Family](img/44-transfer-family.png)
+<img src="img/icons/transfer-family.svg" width="28" align="absmiddle" alt=""> &nbsp;SFTP / FTPS into S3 or EFS
 
 - Managed SFTP, FTPS and FTP servers that store files in S3 or EFS.
 - For partners or systems that still send files by SFTP. Users sign in with service-managed accounts, Active Directory or a custom identity provider.
 
 ### Application Migration Service
 
-![Application Migration Service](img/45-application-migration-service.png)
+<img src="img/icons/application-migration-service.svg" width="28" align="absmiddle" alt=""> &nbsp;Lift-and-shift servers (MGN)
 
 - Lift-and-shift of whole servers to EC2 with minimal downtime.
 - An agent copies the server’s disks to AWS continuously; you test, then cut over.
@@ -726,7 +707,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### Amazon SQS
 
-![Amazon SQS](img/46-amazon-sqs.png)
+<img src="img/icons/sqs.svg" width="28" align="absmiddle" alt=""> &nbsp;Message queue between components
 
 - A fully managed message queue between parts of an app: producers drop work in, and consumers pick it up at their own pace. This decouples components and absorbs traffic spikes.
 - **Standard queue**: nearly unlimited throughput, at-least-once delivery, best-effort ordering.
@@ -739,7 +720,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### Amazon SNS
 
-![Amazon SNS](img/47-amazon-sns.png)
+<img src="img/icons/sns.svg" width="28" align="absmiddle" alt=""> &nbsp;Pub/sub notifications to many subscribers
 
 - A fully managed publish/subscribe service: a publisher sends one message to a topic, and SNS pushes a copy to every subscriber.
 - **Subscribers**: SQS, Lambda, HTTP/S endpoints, email, SMS, mobile push.
@@ -749,7 +730,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### Amazon EventBridge
 
-![Amazon EventBridge](img/48-amazon-eventbridge.png)
+<img src="img/icons/eventbridge.svg" width="28" align="absmiddle" alt=""> &nbsp;Serverless event bus and routing rules
 
 - A serverless event bus that routes events from AWS services, your apps or SaaS partners to targets, based on rules.
 - **Rules**: match an event pattern (e.g. “EC2 instance stopped”) and send it to targets like Lambda, SQS or Step Functions.
@@ -759,7 +740,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### AWS Step Functions
 
-![AWS Step Functions](img/49-aws-step-functions.png)
+<img src="img/icons/step-functions.svg" width="28" align="absmiddle" alt=""> &nbsp;Visual workflows that coordinate services
 
 - A serverless workflow service that coordinates several steps (Lambda, ECS, DynamoDB and more) as a state machine.
 - Built-in retries, error handling, branching, parallel steps and waits.
@@ -768,7 +749,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### Amazon MQ
 
-![Amazon MQ](img/50-amazon-mq.png)
+<img src="img/icons/mq.svg" width="28" align="absmiddle" alt=""> &nbsp;Managed ActiveMQ and RabbitMQ brokers
 
 - A managed message broker for Apache ActiveMQ and RabbitMQ, using standard protocols (AMQP, MQTT, STOMP, OpenWire).
 
@@ -776,7 +757,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### Amazon Kinesis Data Streams
 
-![Amazon Kinesis Data Streams](img/51-amazon-kinesis-data-streams.png)
+<img src="img/icons/kinesis-data-streams.svg" width="28" align="absmiddle" alt=""> &nbsp;Real-time data streams you process yourself
 
 - A real-time streaming service: producers send records continuously (clicks, logs, IoT data), and your own consumers read and process them within milliseconds.
 - **Shards**: units of capacity (1 MB/s in, 2 MB/s out each). On-demand mode scales shards for you.
@@ -786,7 +767,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### Amazon Data Firehose
 
-![Amazon Data Firehose](img/52-amazon-data-firehose.png)
+<img src="img/icons/data-firehose.svg" width="28" align="absmiddle" alt=""> &nbsp;Load streaming data into storage, no code
 
 - A fully managed delivery service that loads streaming data into a destination, with no code and no capacity to manage.
 - **Destinations**: S3, Redshift, OpenSearch, Splunk, HTTP endpoints.
@@ -796,7 +777,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### Amazon Athena
 
-![Amazon Athena](img/53-amazon-athena.png)
+<img src="img/icons/athena.svg" width="28" align="absmiddle" alt=""> &nbsp;Serverless SQL queries on data in S3
 
 - A serverless query service: run standard SQL directly on files in S3, with no servers or loading.
 - Pay per data scanned, so columnar formats (Parquet, ORC), compression and partitioning cut the cost.
@@ -804,7 +785,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### AWS Glue
 
-![AWS Glue](img/54-aws-glue.png)
+<img src="img/icons/glue.svg" width="28" align="absmiddle" alt=""> &nbsp;Serverless ETL and data catalog
 
 - A serverless ETL service that prepares and moves data for analytics.
 - **Data Catalog**: a central list of table schemas, filled in automatically by crawlers. Used by Athena, Redshift Spectrum and EMR.
@@ -812,14 +793,14 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### Amazon EMR
 
-![Amazon EMR](img/55-amazon-emr.png)
+<img src="img/icons/emr.svg" width="28" align="absmiddle" alt=""> &nbsp;Managed Hadoop and Spark clusters
 
 - A managed big data platform that runs Hadoop, Spark, Hive and other open-source frameworks on clusters of EC2 instances.
 - You control the cluster; Spot Instances for task nodes cut cost. Also available as EMR Serverless.
 
 ### Amazon OpenSearch Service
 
-![Amazon OpenSearch Service](img/56-amazon-opensearch-service.png)
+<img src="img/icons/opensearch-service.svg" width="28" align="absmiddle" alt=""> &nbsp;Search and log analytics
 
 - A managed search and analytics engine (the successor to Elasticsearch on AWS).
 - Used for full-text search, log analytics and dashboards (OpenSearch Dashboards).
@@ -827,7 +808,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### Amazon QuickSight
 
-![Amazon QuickSight](img/57-amazon-quicksight.png)
+<img src="img/icons/quicksight.svg" width="28" align="absmiddle" alt=""> &nbsp;Dashboards and BI
 
 - A serverless business intelligence service for interactive dashboards and reports.
 - Connects to Athena, Redshift, RDS, S3 and more; pay per user or per session.
@@ -836,7 +817,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### Amazon CloudWatch
 
-![Amazon CloudWatch](img/58-amazon-cloudwatch.png)
+<img src="img/icons/cloudwatch.svg" width="28" align="absmiddle" alt=""> &nbsp;Metrics, logs and alarms
 
 - A monitoring service that collects metrics and logs from AWS resources and your apps, and acts on them.
 - **Metrics**: CPU, network and more by default. Memory and disk usage on EC2 need the CloudWatch agent.
@@ -847,7 +828,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### AWS CloudFormation
 
-![AWS CloudFormation](img/59-aws-cloudformation.png)
+<img src="img/icons/cloudformation.svg" width="28" align="absmiddle" alt=""> &nbsp;Infrastructure as code
 
 - An infrastructure as code service: describe resources in a YAML or JSON template, and CloudFormation creates them as a stack.
 - **Repeatable**: the same template builds identical environments (dev, prod, DR Region).
@@ -856,7 +837,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### AWS Systems Manager
 
-![AWS Systems Manager](img/60-aws-systems-manager.png)
+<img src="img/icons/systems-manager.svg" width="28" align="absmiddle" alt=""> &nbsp;Operate and patch servers at scale
 
 - A set of tools to view and operate many servers (EC2 and on-premises) from one place, through the SSM Agent.
 - **Session Manager**: shell access without SSH keys or open ports.
@@ -865,7 +846,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### AWS Trusted Advisor
 
-![AWS Trusted Advisor](img/61-aws-trusted-advisor.png)
+<img src="img/icons/trusted-advisor.svg" width="28" align="absmiddle" alt=""> &nbsp;Best-practice checks for your account
 
 - A service that checks your account against AWS best practices and recommends fixes.
 - **Categories**: cost optimization, performance, security, fault tolerance, service limits (quotas).
@@ -875,7 +856,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### Amazon SageMaker AI
 
-![Amazon SageMaker AI](img/62-amazon-sagemaker-ai.png)
+<img src="img/icons/sagemaker-ai.svg" width="28" align="absmiddle" alt=""> &nbsp;Build, train and deploy your own ML models
 
 - A fully managed platform for building, training and deploying your own machine learning models, without managing the servers underneath.
 - Covers the whole workflow: data labeling (Ground Truth), notebooks, training jobs, tuning, and hosting models behind endpoints.
@@ -884,7 +865,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 ### Amazon Bedrock
 
-![Amazon Bedrock](img/63-amazon-bedrock.png)
+<img src="img/icons/bedrock.svg" width="28" align="absmiddle" alt=""> &nbsp;Foundation models through one API
 
 - A fully managed service for generative AI: use foundation models from AWS and other providers through one API, with no infrastructure to run.
 - Customize models with your own data: fine-tuning, or RAG through Knowledge Bases.
