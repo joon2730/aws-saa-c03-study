@@ -201,23 +201,30 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
 <img src="img/icons/vpc.svg" width="28" align="absmiddle" alt=""> &nbsp;Virtual Private Cloud
 
-- Your own private network inside AWS, in one Region. You choose its IP range and how it connects to the internet.
-- **CIDR block**: the VPC’s IP range (e.g. 10.0.0.0/16). Don’t overlap with other VPCs or on-premises networks, or you can’t connect them later.
-- **Subnet**: a slice of the VPC’s IP range, in one AZ.
-  - **Public subnet**: its route table sends 0.0.0.0/0 to an internet gateway.
-  - **Private subnet**: no direct route to the internet. For app servers and databases.
-- **Route table**: rules that decide where traffic leaving a subnet goes.
-- **Internet gateway (IGW)**: connects the VPC to the internet, both ways. One per VPC.
-- **NAT gateway**: lets private instances reach out to the internet (e.g. for updates) while blocking connections coming in. Sits in a public subnet in one AZ → one per AZ for HA. Charged per hour and per GB.
-- **Security group vs NACL**
-  - **Security group**: firewall on an instance. Stateful: return traffic is allowed automatically. Allow rules only. Can point to another security group (e.g. DB allows only the app tier’s SG).
-  - **NACL**: firewall on a subnet. Stateless: return traffic needs its own rule. Allow and deny rules, checked in number order. Use it to block a specific IP.
-- **Elastic IP**: a fixed public IPv4 address that stays yours until you release it.
-- **Egress-only internet gateway**: outbound-only internet access for IPv6 (the IPv6 version of NAT).
-- **VPC Flow Logs**: records of IP traffic in the VPC, sent to CloudWatch Logs or S3. For troubleshooting and security checks.
-- **Default VPC**: one in every Region, all subnets public.
+- Your own virtual network inside AWS, isolated from all other networks. You launch resources such as EC2 instances into it. Each VPC belongs to one account and one Region.
+- **Default and custom VPCs**
+  - **Default VPC**: AWS makes one in every Region, already connected to the internet. All its subnets are public.
+  - **Custom VPC**: you make it. It has no internet access until you add it.
+- **Dividing the network**
+  - **CIDR block**: the VPC’s IP range, e.g. 10.0.0.0/16. Don’t overlap with other VPCs or on-premises networks, or you can’t connect them later.
+  - **Subnet**: a slice of that range, in one AZ. Use subnets in at least two AZs for high availability.
+- **Where traffic can go**: each subnet follows a **route table**, which decides where traffic leaving it goes.
+  - **Public subnet**: has a route to an **internet gateway (IGW)**, which connects the VPC to the internet both ways. An instance here also needs a public IP. An **Elastic IP** is one that stays the same until you release it.
+  - **Private subnet**: has no route to an IGW, so the internet can’t reach it. For app servers and databases.
+  - **NAT gateway**: lets a private subnet reach out to the internet, e.g. for updates, while nothing outside can start a connection in. It sits in a public subnet in one AZ, so make one per AZ for high availability. Charged per hour and per GB.
+  - **Egress-only internet gateway**: does the same job for IPv6.
+- **What traffic is allowed**: incoming traffic must pass the NACL of the subnet, then the security group of the instance.
 
-![VPC diagram: Region, VPC, two AZs with public and private subnets, IGW, NAT gateways, route tables, NACLs and security groups](img/09-vpc-diagram-region-vpc-two-azs-with-publ.png)
+  | | NACL | Security group |
+  | --- | --- | --- |
+  | Protects | A whole subnet | An instance |
+  | Rules | Allow and deny, checked in number order | Allow only |
+  | Return traffic | Needs its own rule (stateless) | Allowed automatically (stateful) |
+  | Good for | Blocking a specific IP | Allowing only another security group, e.g. the DB accepts only the app servers |
+
+- **VPC Flow Logs**: records of IP traffic in the VPC, sent to CloudWatch Logs or S3. For troubleshooting and security checks.
+
+![Traffic in a VPC: from the internet through the IGW, NACL and security group to a web server in a public subnet; an app server in a private subnet goes out through the NAT gateway](img/vpc.png)
 
 ### Elastic Load Balancing
 
@@ -613,8 +620,9 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
   - KMS directly encrypts only up to 4 KB. For larger data, it gives out a data key to encrypt the data with, and the KMS key protects that data key. This is [envelope encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html).
 - **Who can use a key**
   - Each KMS key has a **key policy**, a resource-based policy that says who can use and manage it.
-  - Access to the data isn’t enough: reading an encrypted S3 object needs both `s3:GetObject` and `kms:Decrypt`.
-- **Two types of KMS keys**
+  - Access to the data isn’t enough. Whoever reads it must also be allowed to use the key, e.g. reading an encrypted S3 object needs both `s3:GetObject` and `kms:Decrypt`.
+  - The same goes for another account: to share an encrypted snapshot, also allow that account in the key policy.
+- **Two types of KMS keys**: AWS managed keys need no setup. Choose a customer managed key when you need control over it.
 
   | | AWS managed key | Customer managed key |
   | --- | --- | --- |
@@ -622,7 +630,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
   | Change the key policy | No, so it can’t be shared with another account | Yes |
   | Rotation | Every year | You turn it on; every year by default |
 
-- **Multi-Region keys**: a KMS key normally works only in its own Region. These work in several.
+- **Multi-Region keys**: a KMS key normally works only in its own Region. These work in several, so data encrypted in one Region can be decrypted in another.
 - **CloudHSM**: your own dedicated hardware for keys, when compliance doesn’t allow a shared service.
 
 ### Secrets Manager & Parameter Store
