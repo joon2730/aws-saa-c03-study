@@ -590,6 +590,7 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 
   - **Root**: the top of the tree. Not the same as an account’s root user.
   - **OU (organizational unit)**: a group of accounts. It can contain other OUs.
+  - An account can belong to only one organization at a time.
 - **SCP (service control policy)**: sets the most that users and roles in member accounts can do. Attach it to the root, an OU or an account.
   - It only limits, never grants. Users still need an IAM policy that allows the action.
   - It limits even the root user of a member account, so an account’s own admin can’t get around it.
