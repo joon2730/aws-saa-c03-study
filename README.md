@@ -514,12 +514,25 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
 - A global service that controls who can do what in your AWS account.
 - **How a request works**
   1. **Principal**: a person or app sends a request to AWS.
-  2. **Authentication**: the principal proves its identity, e.g. with a password or access keys.
+  2. **Authentication**: the principal proves which user or role it is, e.g. with a password or access keys.
   3. **Authorization**: AWS checks the policies to see what that identity can do.
-- **ARN**: a unique name for one resource across all AWS accounts.
-  - **Format**: `arn:partition:service:region:account-id:resource`
-  - `arn:aws:s3:::photos` is the bucket; `arn:aws:s3:::photos/*` is the objects inside. One doesn’t include the other.
-- **Policy**: a JSON document that allows or denies actions.
+- **Identities**
+
+  | | What it is | Credentials |
+  | --- | --- | --- |
+  | Root user | The account owner, with full access. Turn on MFA and avoid daily use | Long-term |
+  | User | One person or app you can name | Long-term |
+  | Group | A set of users that share permissions. Can’t sign in, be a principal or contain other groups | None |
+  | Role | An identity that many principals can assume (borrow) for a while | Temporary |
+
+  - **A role has two kinds of policies**
+    - **Trust policy**: who can assume the role.
+    - **Permissions policy**: what they can do after assuming it.
+  - **Prefer a role over a user** when possible, e.g. for AWS services, other accounts and external logins.
+    - A role gives temporary credentials, issued by **STS** (Security Token Service). If someone steals them, they stop working within hours.
+    - A user’s access key never expires. If someone steals it, they can use it until you disable it.
+  - **Limits**: 5,000 users per account, 10 groups per user. So an app with many customers uses federation, not IAM users.
+- **Policy**: a JSON document that says what is allowed or denied. New users and roles can do nothing until a policy allows it.
 
   ```json
   {
@@ -532,49 +545,60 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
   }
   ```
 
-- **Where a policy is attached**
+  - The resource is written as an **ARN**, a unique name across all AWS accounts: `arn:partition:service:region:account-id:resource`
+  - `arn:aws:s3:::photos` is the bucket; `arn:aws:s3:::photos/*` is the objects inside. One doesn’t include the other.
+  - **Where a policy is attached**
 
-  | | Identity-based | Resource-based |
-  | --- | --- | --- |
-  | Attached to | User, group or role | Resource, e.g. S3 bucket |
-  | Answers | What can I do? | Who can use me? |
+    | | Identity-based | Resource-based |
+    | --- | --- | --- |
+    | Attached to | User, group or role | Resource, e.g. S3 bucket |
+    | Answers | What can I do? | Who can use me? |
 
-- **Which policy wins**
+    - A resource-based policy isn’t attached to an identity, so it must also name who it applies to (`Principal`).
+  - **Managed vs inline** (identity-based policies)
+    - **Managed**: reusable. Attach one policy to many identities.
+    - **Inline**: belongs to one identity. For exceptions.
+- **Which policy wins**: several policies can apply to one request, so AWS checks them all.
   1. An explicit Deny always wins.
   2. Otherwise, one Allow is enough.
      - **Exception, KMS keys**: an identity-based policy works only if the key policy turns this on. The default key policy does.
+     - **Accounts in an organization**: the SCP must allow it too. See [Organizations](#organizations).
   3. With neither, the request is denied.
-- **Managed vs inline** (identity-based policies)
-  - **Managed**: reusable. Attach one policy to many identities.
-  - **Inline**: belongs to one identity. For exceptions.
-- **Identities**
-
-  | | What it is | Credentials |
-  | --- | --- | --- |
-  | Root user | The account owner, with full access. Turn on MFA and avoid daily use | Long-term |
-  | User | One person or app you can name | Long-term |
-  | Group | A set of users that share permissions | None |
-  | Role | An identity that others borrow for a while | Temporary |
-
-  - **Prefer a role over a user** when possible, e.g. for AWS services, other accounts and external logins.
-    - A role gives temporary credentials. If someone steals them, they stop working within hours.
-    - A user’s access key never expires. If someone steals it, they can use it until you disable it.
-  - **Limits**: 5,000 users per account, 10 groups per user. So an app with many customers uses federation, not IAM users.
-- **Access from another account**: both accounts must allow it. Two ways:
-  - **Resource-based policy**: name the outside user in it, e.g. in a bucket policy. For sharing one resource.
-  - **Role**: let them borrow a role in your account. For access to many services.
-- **Federation**: sign in with an outside account (Google, Active Directory), then get a role. For employees across many AWS accounts, use IAM Identity Center.
+- **Access from outside the account**
+  - **Another AWS account**: both accounts must allow it, because each controls only its own side. Two ways:
+    - **Resource-based policy**: name the outside user in it, e.g. in a bucket policy. For sharing one resource.
+    - **Role**: let them assume a role in your account. For access to many services.
+  - **Federation**: sign in with an outside account (Google, Active Directory), then get a role. For employees across many AWS accounts, use IAM Identity Center.
 
 ### Organizations
 
 <img src="img/icons/organizations.svg" width="28" align="absmiddle" alt=""> &nbsp;Multi-account management
 
-- Manages many AWS accounts from one management account.
-- **OUs (organizational units)**: groups of accounts, e.g. Prod, Dev.
-- **Consolidated billing**: one bill, volume discounts shared across accounts.
-- **SCP (service control policy)**: the maximum permissions for accounts in an OU. It only limits, never grants, and doesn’t apply to the management account.
-- Condition key aws:PrincipalOrgID: allows access only from accounts in your organization.
-- **Control Tower**: sets up a multi-account environment with guardrails automatically.
+- Companies often use separate accounts for each team or environment. Organizations manages them all from one **management account**; the others are **member accounts**.
+- **How accounts are arranged**: a tree, where a policy applies to everything below it.
+
+  ```
+  Root
+  ├── Management account
+  ├── OU: Prod
+  │   ├── Account A
+  │   └── OU: Payments
+  │       └── Account B
+  └── OU: Dev
+      └── Account C
+  ```
+
+  - **Root**: the top of the tree. Not the same as an account’s root user.
+  - **OU (organizational unit)**: a group of accounts. It can contain other OUs.
+- **SCP (service control policy)**: sets the most that users and roles in member accounts can do. Attach it to the root, an OU or an account.
+  - It only limits, never grants. Users still need an IAM policy that allows the action.
+  - It limits even the root user of a member account, so an account’s own admin can’t get around it.
+  - It never applies to the management account, even when attached to the root.
+- **Consolidated billing**: one bill for all accounts. Their usage is added together, so volume discounts come sooner.
+- **Sharing with other accounts in the organization**
+  - **Open a bucket to all of them**: instead of listing every account ID in the bucket policy, add the condition `aws:PrincipalOrgID` with your organization’s ID. Accounts that join later get access too.
+  - **Use one subnet or transit gateway together**: create it in one account and share it with **AWS RAM (Resource Access Manager)**. The other accounts can use it, but the owner still manages it.
+- **Control Tower**: sets up a new multi-account environment with best-practice rules (guardrails). It uses Organizations underneath.
 
 ### KMS
 
