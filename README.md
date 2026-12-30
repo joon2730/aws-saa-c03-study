@@ -591,11 +591,12 @@ I wrote this note while studying for the AWS Certified Solutions Architect – A
   - **Root**: the top of the tree. Not the same as an account’s root user.
   - **OU (organizational unit)**: a group of accounts. It can contain other OUs.
   - An account can belong to only one organization at a time.
+- **Consolidated billing**: one bill for all accounts. Their usage is added together, so volume discounts come sooner.
 - **SCP (service control policy)**: sets the most that users and roles in member accounts can do. Attach it to the root, an OU or an account.
   - It only limits, never grants. Users still need an IAM policy that allows the action.
   - It limits even the root user of a member account, so an account’s own admin can’t get around it.
   - It never applies to the management account, even when attached to the root.
-- **Consolidated billing**: one bill for all accounts. Their usage is added together, so volume discounts come sooner.
+  - Some organizations are set up only to share a bill. To use SCPs, they must turn on **all features**.
 - **Sharing with other accounts in the organization**
   - **Open a bucket to all of them**: instead of listing every account ID in the bucket policy, add the condition `aws:PrincipalOrgID` with your organization’s ID. Accounts that join later get access too.
   - **Use one subnet or transit gateway together**: create it in one account and share it with **AWS RAM (Resource Access Manager)**. The other accounts can use it, but the owner still manages it.
